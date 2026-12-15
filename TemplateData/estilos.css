@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+  color: #fff3da;
+  background: #1d1237;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+body { margin: 0; }
+
+main, #juego {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+#juego { touch-action: none; }
+
+#carga {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  text-align: center;
+  background: #1d1237;
+}
+
+#carga[hidden] { display: none; }
+
+#carga img {
+  display: block;
+  width: min(52vw, 14rem, 42vh);
+  height: auto;
+}
+
+#progreso {
+  width: min(58vw, 13rem);
+  height: 0.6rem;
+  accent-color: #d9ff91;
+}

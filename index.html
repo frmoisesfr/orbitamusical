@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1237">
+  <title>Órbita musical</title>
+  <link rel="icon" href="TemplateData/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
+  <link rel="stylesheet" href="TemplateData/estilos.css">
+</head>
+<body>
+  <main>
+    <canvas id="juego" width={{{ WIDTH }}} height={{{ HEIGHT }}} tabindex="-1" aria-label="Órbita musical"></canvas>
+    <div id="carga">
+      <img src="TemplateData/logotipo.png" width="344" height="368" alt="Órbita musical">
+      <progress id="progreso" max="1" value="0" aria-label="Cargando el juego"></progress>
+      <p id="aviso" role="status" hidden></p>
+    </div>
+  </main>
+  <script>
+    const canvas = document.getElementById("juego");
+    const loading = document.getElementById("carga");
+    const progress = document.getElementById("progreso");
+    const notice = document.getElementById("aviso");
+
+    function showLoadError() {
+      progress.hidden = true;
+      notice.textContent = "No se pudo cargar el juego. Vuelve a cargar la página.";
+      notice.hidden = false;
+    }
+
+    const config = {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+      workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+    };
+
+    const loader = document.createElement("script");
+    loader.src = "Build/{{{ LOADER_FILENAME }}}";
+    loader.addEventListener("error", showLoadError);
+    loader.addEventListener("load", () => {
+      createUnityInstance(canvas, config, value => { progress.value = value; })
+        .then(() => { loading.hidden = true; })
+        .catch(showLoadError);
+    });
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>
