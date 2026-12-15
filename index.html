@@ -11,7 +11,7 @@
 </head>
 <body>
   <main>
-    <canvas id="juego" width={{{ WIDTH }}} height={{{ HEIGHT }}} tabindex="-1" aria-label="Órbita musical"></canvas>
+    <canvas id="juego" width=960 height=600 tabindex="-1" aria-label="Órbita musical"></canvas>
     <div id="carga">
       <img src="TemplateData/logotipo.png" width="344" height="368" alt="Órbita musical">
       <progress id="progreso" max="1" value="0" aria-label="Cargando el juego"></progress>
@@ -31,25 +31,17 @@
     }
 
     const config = {
-      dataUrl: "Build/{{{ DATA_FILENAME }}}",
-      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
-#if USE_THREADS
-      workerUrl: "Build/{{{ WORKER_FILENAME }}}",
-#endif
-#if USE_WASM
-      codeUrl: "Build/{{{ CODE_FILENAME }}}",
-#endif
-#if SYMBOLS_FILENAME
-      symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
-#endif
+      dataUrl: "Build/WebGL.data",
+      frameworkUrl: "Build/WebGL.framework.js",
+      codeUrl: "Build/WebGL.wasm",
       streamingAssetsUrl: "StreamingAssets",
-      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
-      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
-      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      companyName: "DefaultCompany",
+      productName: "Órbita musical",
+      productVersion: "1.1.3",
     };
 
     const loader = document.createElement("script");
-    loader.src = "Build/{{{ LOADER_FILENAME }}}";
+    loader.src = "Build/WebGL.loader.js";
     loader.addEventListener("error", showLoadError);
     loader.addEventListener("load", () => {
       createUnityInstance(canvas, config, value => { progress.value = value; })
